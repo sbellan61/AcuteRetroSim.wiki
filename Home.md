@@ -4,7 +4,7 @@ This wiki provides the supporting R code and data for the following manuscript:
 
 Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infectivity has been substantially overestimated.
 
-#1 Generating couple relationship histories
+##1 Generating couple relationship histories
 
 * CopulaRelationshipModel-FigS1.R fits multivariate normal copula models to five relationship history variables from the Ugandan AIS 2004-2005 and DHS 2011 surveys (time of sexual activity before couple formation for both partners, date of couple formation, age of each partner at sexual debut)
 
@@ -12,7 +12,7 @@ Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infec
 
 * Note: 2004-2005 AIS not provided in this repository because it is restricted, please contact the Ugandan Ministry of Health for access.  Nearly identical results can be achieved using just the 2011 DHS data set. 
 
-#2 Simulating couple cohorts
+##2 Simulating couple cohorts
 
 * SimulationFunctions.R provides several flexible functions for simulating cohorts of couples with relationship histories characteristic of Uganda (see step one above).
 
@@ -22,7 +22,7 @@ Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infec
 
 *  The control file RakAcute.txt is then submitted to the cluster (in our case Lonestar at the Texas Advanced Computing Center), which runs the simulations and stores the results in the specified directory set up. 
 
-#3 Simulating and analyzing retrospective cohorts
+##3 Simulating and analyzing retrospective cohorts
 
 * RakaiCohortSimulator.R takes as input a simulated couple population from above and reduces it to a retrospective cohort using the same study design as the original Rakai retrospective cohort.
 
@@ -34,7 +34,7 @@ Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infec
 
 * RakaiCohortSimulator.R can also generate a retrospective cohorts using the Hollingsworth model (i.e. because this is a fully specified probability model, we can also use it to generate data). HollTestFit.R creates a control file to be submitted to the cluster that will both simulate cohorts using the Hollingsworth model and also fit them with the Hollingsworth model.
 
-#4 Interpreting results
+##4 Interpreting results
 
 * RakFitSummary.R compiles both the Wawer and Hollingsworth Model fits to each simulation produced by the submission of FitRak.txt to the cluster.
 
