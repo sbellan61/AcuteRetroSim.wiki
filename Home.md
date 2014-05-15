@@ -22,7 +22,7 @@ Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infec
 
 *  The control file RakAcute.txt is then submitted to the cluster (in our case Lonestar at the Texas Advanced Computing Center), which runs the simulations and stores the results in the specified directory set up. 
 
-#3 Simulating retrospective cohorts
+#3 Simulating and analyzing retrospective cohorts
 
 * RakaiCohortSimulator.R takes as input a simulated couple population from above and reduces it to a retrospective cohort using the same study design as the original Rakai retrospective cohort.
 
@@ -32,6 +32,14 @@ Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infec
 
 * FitRakMK.R creates a control file (FitRak.txt) to be sent to the cluster, with a call to RakaiCohortSimulator.R for each simulation created in step #2 above.
 
-#4 Analyzing retrospective cohorts
+* RakaiCohortSimulator.R can also generate a retrospective cohorts using the Hollingsworth model (i.e. because this is a fully specified probability model, we can also use it to generate data). HollTestFit.R creates a control file to be submitted to the cluster that will both simulate cohorts using the Hollingsworth model and also fit them with the Hollingsworth model.
 
-#5 Interpreting results 
+#4 Interpreting results
+
+* RakFitSummary.R compiles both the Wawer and Hollingsworth Model fits to each simulation produced by the submission of FitRak.txt to the cluster.
+
+* It also creates comprehensive plots showing the estimated vs. true EHM[acute] for all parameters simulated including both median and confidence/credible intervals. These plots help build intuition for the results but are not given in the final manuscript because of their complexity.
+
+*  Instead, TrueVsEst-Fig4.R creates Figure 4, a more easily understandable summary of the four different biases that affect these estimation processes.
+
+* revisedCIs-Fig5.R then creates figure 5, i.e. our revised confidence intervals on EHM[acute].
