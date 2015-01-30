@@ -2,7 +2,8 @@ Welcome to the AcuteRetroSim wiki!
 
 This wiki provides the supporting R code and data for the following manuscript:
 
-Bellan SE, Dushoff J, Galvani AP, Meyers LA (in review). HIV-1 acute phase infectivity has been substantially overestimated.
+Bellan SE, Dushoff J, Galvani AP, Meyers LA (in press). Re-assessment of HIV-1 acute phase infectivity:
+adjusting for biases with simulated cohorts. PLOS Medicine.
 
 # (A) Simulating & analyzing Rakai retrospective cohorts
 
@@ -38,7 +39,9 @@ This section simulates cohorts of 100,000 couples for a specified amount of inte
 
 * RakaiCohortSimulator.R can also generate a retrospective cohorts using the Hollingsworth model (i.e. because this is a fully specified probability model, we can also use it to generate data). HollTestFit.R creates a control file to be submitted to the cluster that will both simulate cohorts using the Hollingsworth model and also fit them with the Hollingsworth model.
 
-##4 Interpreting results
+##4 Approximate Bayesian Computation with Sequential Monte Carlo fit to Rakai data
+
+##5 Interpreting results
 
 * RakFitSummary.R compiles both the Wawer and Hollingsworth Model fits to each simulation produced by the submission of FitRak.txt to the cluster.
 
