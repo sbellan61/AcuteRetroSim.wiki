@@ -41,7 +41,7 @@ This section simulates cohorts of 100,000 couples for a specified amount of inte
 
 ##4 ABC-SMC fit of model to Rakai data
 
-* abcFunctions.R houses the functions used for ABC-SMC, including the priors, particle simulation from the priors, particle weighting, particle perturbation kernels, a simulation function (retroCohSim) that takes a particle and produces a data table to comparable to the Rakai data set, and several functions to compute summary statistics for comparison of those to the original data (i.e. based on S2 Fig.).
+* abcFunctions.R houses the functions used for ABC-SMC, including the priors, particle simulation from the priors, particle weighting, particle perturbation kernels, a simulation function (retroCohSim) that takes a particle and produces a data table to comparable to the Rakai data set (using functions from RakFxns.R), and several functions to compute summary statistics for comparison of those to the original data (i.e. based on S2 Fig.).
 
 * ABCsimStarter.R starts a batch of simulations to send to a cluster (i.e. continues to simulate particles, their resulting data sets, and resulting summary statistics for a specified amount of time).
 
@@ -51,7 +51,9 @@ This section simulates cohorts of 100,000 couples for a specified amount of inte
 
 * abcPlotPoster.R plots posterior results for manuscript as well as summarizes intermediate distributions.
 
-##5 Interpreting results
+* ExclCoupleDistr.R summarizes # and proportion of couples excluded from both ABC-SMC fit and simulation analyses.
+
+##5 Interpreting simulation analysis results
 
 * RakFitSummary.R compiles both the Wawer and Hollingsworth Model fits to each simulation produced by the submission of FitRak.txt to the cluster.
 
