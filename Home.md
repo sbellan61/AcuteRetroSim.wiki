@@ -39,7 +39,17 @@ This section simulates cohorts of 100,000 couples for a specified amount of inte
 
 * RakaiCohortSimulator.R can also generate a retrospective cohorts using the Hollingsworth model (i.e. because this is a fully specified probability model, we can also use it to generate data). HollTestFit.R creates a control file to be submitted to the cluster that will both simulate cohorts using the Hollingsworth model and also fit them with the Hollingsworth model.
 
-##4 Approximate Bayesian Computation with Sequential Monte Carlo fit to Rakai data
+##4 ABC-SMC fit of model to Rakai data
+
+* abcFunctions.R houses the functions used for ABC-SMC, including the priors, particle simulation from the priors, particle weighting, particle perturbation kernels, a simulation function (retroCohSim) that takes a particle and produces a data table to comparable to the Rakai data set, and several functions to compute summary statistics for comparison of those to the original data (i.e. based on S2 Fig.).
+
+* ABCsimStarter.R starts a batch of simulations to send to a cluster (i.e. continues to simulate particles, their resulting data sets, and resulting summary statistics for a specified amount of time).
+
+* abcMK.R creates a submission script of command lines to send to the cluster to call ABCsimStarter.R
+
+* abcSummary.R collects a batch of ABC results & prepares particle weighting for the next batch as well as does some diagnostics on the intermediate distribution.
+
+* abcPlotPoster.R plots posterior results for manuscript as well as summarizes intermediate distributions.
 
 ##5 Interpreting results
 
